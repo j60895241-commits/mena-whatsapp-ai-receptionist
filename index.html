@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GulfReply AI — 24/7 Arabic & English WhatsApp AI Receptionist for Dubai & KSA</title>
+  <meta name="description" content="Turn missed WhatsApp inquiries into booked viewings and clinic appointments 24/7. Native Arabic, English & Chinese AI receptionist for Dubai Real Estate & Aesthetic Clinics." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: Inter, system-ui, -apple-system, sans-serif; }
+    .wa-bg {
+      background-color: #0b141a;
+      background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 0);
+      background-size: 20px 20px;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .msg-anim { animation: fadeUp 0.25s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-[#090d16] text-slate-100 antialiased">
+
+  <!-- 顶部导航 -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#090d16]/85 backdrop-blur-md">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+      <div class="flex items-center gap-2.5">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500 font-bold text-slate-950">G</span>
+        <span class="text-lg font-bold tracking-tight text-white">GulfReply AI</span>
+        <span class="hidden rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300 ring-1 ring-emerald-500/30 sm:inline-block">
+          Dubai &amp; Riyadh Ready
+        </span>
+      </div>
+      <div class="flex items-center gap-4 text-sm">
+        <a href="#demo" class="hidden text-slate-300 hover:text-white sm:inline">Live Demo</a>
+        <a href="#pricing" class="hidden text-slate-300 hover:text-white sm:inline">Pricing</a>
+        <a href="#pricing" class="rounded-lg bg-emerald-500 px-4 py-2 font-semibold text-slate-950 transition hover:bg-emerald-400">
+          Deploy on Your WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero + 实时交互式 WhatsApp 模拟器 -->
+  <section id="demo" class="mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 lg:pt-16">
+    <div class="grid items-center gap-12 lg:grid-cols-12">
+      <!-- 左侧核心卖点 -->
+      <div class="lg:col-span-6">
+        <div class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
+          <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+          Arabic · English · Chinese · Official WhatsApp Cloud API
+        </div>
+
+        <h1 class="mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-5xl sm:leading-[1.12]">
+          Never Miss Another <span class="text-emerald-400">WhatsApp Lead</span> in Dubai or Riyadh.
+        </h1>
+
+        <p class="mt-5 text-base leading-relaxed text-slate-300">
+          Your 24/7 AI sales receptionist replies in fluent <strong>Arabic &amp; English in under 2 seconds</strong>,
+          answers property or clinic pricing questions from your website, qualifies budgets, and books appointments directly into your calendar.
+        </p>
+
+        <div class="mt-6 grid grid-cols-3 gap-3 text-center">
+          <div class="rounded-2xl border border-white/10 bg-white/5 p-3.5">
+            <div class="text-xl font-bold text-emerald-400">&lt; 2s</div>
+            <div class="mt-0.5 text-[11px] text-slate-400">Reply Speed 24/7</div>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/5 p-3.5">
+            <div class="text-xl font-bold text-white">90%</div>
+            <div class="mt-0.5 text-[11px] text-slate-400">Cheaper Than Staff</div>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/5 p-3.5">
+            <div class="text-xl font-bold text-amber-400">48h</div>
+            <div class="mt-0.5 text-[11px] text-slate-400">Live Setup Time</div>
+          </div>
+        </div>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#pricing" class="rounded-xl bg-emerald-500 px-6 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-500/20 transition hover:bg-emerald-400">
+            Start Pilot ($299/mo)
+          </a>
+          <a href="#roi" class="rounded-xl border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10">
+            See ROI vs Human Staff
+          </a>
+        </div>
+      </div>
+
+      <!-- 右侧：真实可点交互 WhatsApp AI 模拟器 -->
+      <div class="lg:col-span-6">
+        <div class="overflow-hidden rounded-3xl border border-white/15 bg-[#111b21] shadow-2xl">
+          <!-- 场景切换 Tab -->
+          <div class="flex border-b border-white/10 bg-[#182229] p-2">
+            <button id="tab-re" onclick="switchIndustry('realestate')" class="flex-1 rounded-xl bg-emerald-500 py-2 text-xs font-bold text-slate-950 transition">
+              Dubai Real Estate
+            </button>
+            <button id="tab-cl" onclick="switchIndustry('clinic')" class="flex-1 rounded-xl py-2 text-xs font-semibold text-slate-300 transition hover:text-white">
+              Dubai Aesthetic / Dental Clinic
+            </button>
+          </div>
+
+          <!-- WhatsApp 顶部栏 -->
+          <div class="flex items-center justify-between border-b border-white/10 bg-[#202c33] px-4 py-3">
+            <div class="flex items-center gap-3">
+              <div class="flex h-9 w-9 items-center justify-center rounded-full bg-emerald-600 text-sm font-bold text-white">AI</div>
+              <div>
+                <div id="wa-name" class="text-sm font-semibold text-white">Marina Prime Properties AI</div>
+                <div class="text-[11px] text-emerald-400">online · replies instantly in AR / EN</div>
+              </div>
+            </div>
+            <span class="rounded bg-white/10 px-2 py-0.5 text-[10px] font-medium text-slate-300">LIVE DEMO</span>
+          </div>
+
+          <!-- 聊天消息区 -->
+          <div id="chat-box" class="wa-bg h-80 space-y-3 overflow-y-auto p-4 text-sm"></div>
+
+          <!-- 一键模拟提问按钮 -->
+          <div class="border-t border-white/10 bg-[#182229] p-3">
+            <div class="mb-2 text-[11px] font-medium text-slate-400">Tap a sample client message (English or Arabic) to test live reply:</div>
+            <div id="quick-btns" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROI 对比区 -->
+  <section id="roi" class="border-y border-white/10 bg-white/[0.02] py-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="max-w-2xl">
+        <h2 class="text-2xl font-bold text-white sm:text-3xl">Why Dubai &amp; GCC Agencies Switch to GulfReply AI</h2>
+        <p class="mt-2 text-sm text-slate-400">
+          One missed late-night WhatsApp inquiry from an overseas investor can cost $15,000+ in commission.
+        </p>
+      </div>
+
+      <div class="mt-8 grid gap-6 md:grid-cols-3">
+        <div class="rounded-2xl border border-white/10 bg-[#111827] p-6">
+          <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Native Arabic &amp; Gulf Dialects</div>
+          <h3 class="mt-2 text-lg font-bold text-white">Multilingual Fluency</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">
+            Powered by frontier multilingual LLMs hosted on regional-compliant endpoints. Seamlessly switches between English, Arabic, and Chinese in the same chat.
+          </p>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-[#111827] p-6">
+          <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Trained on Your Exact Listings</div>
+          <h3 class="mt-2 text-lg font-bold text-white">Zero Hallucinated Prices</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">
+            We ingest your live PDFs, website pages, payment plans, and doctor schedules so the AI quotes accurate numbers and hands hot leads straight to your closer.
+          </p>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-[#111827] p-6">
+          <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Flat Monthly Pricing</div>
+          <h3 class="mt-2 text-lg font-bold text-white">No Surprise Token Bills</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-400">
+            Handle up to 10,000 WhatsApp messages/month on one predictable flat fee—90% cheaper than hiring a night-shift bilingual coordinator ($3,500+/mo).
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 清晰透明定价区（直连 PayPal 收款） -->
+  <section id="pricing" class="mx-auto max-w-5xl px-4 py-16 sm:px-6">
+    <div class="text-center">
+      <h2 class="text-3xl font-bold text-white sm:text-4xl">Simple, ROI-First Pricing</h2>
+      <p class="mt-3 text-sm text-slate-400">
+        Live on your official WhatsApp Business number within 48 hours. Cancel anytime.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      <!-- 套餐 1 -->
+      <div class="flex flex-col justify-between rounded-3xl border border-white/15 bg-[#111827] p-8">
+        <div>
+          <div class="text-sm font-semibold text-emerald-400">Growth Pilot</div>
+          <div class="mt-3 flex items-baseline gap-1">
+            <span class="text-4xl font-extrabold text-white">$299</span>
+            <span class="text-sm text-slate-400">/month</span>
+          </div>
+          <p class="mt-3 text-xs leading-relaxed text-slate-400">
+            Ideal for boutique real estate brokers, clinics, and car rentals testing 24/7 AI lead qualification.
+          </p>
+          <ul class="mt-6 space-y-2.5 text-sm text-slate-200">
+            <li>✓ 1 Official WhatsApp Business Number</li>
+            <li>✓ Fluent Arabic + English + Chinese AI</li>
+            <li>✓ Up to 5,000 AI conversations / month</li>
+            <li>✓ Trained on your website &amp; price sheet</li>
+            <li>✓ Instant calendar booking &amp; WhatsApp handover</li>
+          </ul>
+        </div>
+        <a
+          href="https://www.paypal.me/blingchili/299USD"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-8 block rounded-xl bg-white py-3 text-center text-sm font-bold text-slate-950 transition hover:bg-slate-200"
+        >
+          Start Pilot via PayPal ($299) →
+        </a>
+      </div>
+
+      <!-- 套餐 2 -->
+      <div class="flex flex-col justify-between rounded-3xl border-2 border-emerald-500 bg-[#0f1d24] p-8 shadow-xl shadow-emerald-500/10">
+        <div>
+          <div class="inline-flex rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-xs font-bold text-emerald-300">
+            Most Popular · Turnkey Done-For-You
+          </div>
+          <div class="mt-3 flex items-baseline gap-1">
+            <span class="text-4xl font-extrabold text-white">$999</span>
+            <span class="text-sm text-slate-400">full setup + Month 1</span>
+          </div>
+          <p class="mt-3 text-xs leading-relaxed text-slate-300">
+            Complete white-glove deployment for high-volume agencies &amp; multi-doctor clinics ($299/mo ongoing).
+          </p>
+          <ul class="mt-6 space-y-2.5 text-sm text-slate-100">
+            <li>✓ Everything in Growth Pilot</li>
+            <li>✓ Custom CRM sync (HubSpot, Bitrix24, Salesforce, Sheets)</li>
+            <li>✓ Automated 24h &amp; 72h no-reply lead follow-ups</li>
+            <li>✓ Unlimited PDF brochures &amp; listing knowledge base</li>
+            <li>✓ Priority 48-hour live launch &amp; human escalation rules</li>
+          </ul>
+        </div>
+        <a
+          href="https://www.paypal.me/blingchili/999USD"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-8 block rounded-xl bg-emerald-500 py-3 text-center text-sm font-bold text-slate-950 transition hover:bg-emerald-400"
+        >
+          Book Turnkey Setup ($999) →
+        </a>
+      </div>
+    </div>
+
+    <p class="mt-6 text-center text-xs text-slate-500">
+      Include your company website &amp; WhatsApp number in the PayPal note — we will send your custom live demo within 12 hours.
+    </p>
+  </section>
+
+  <footer class="border-t border-white/10 py-8 text-center text-xs text-slate-500">
+    © 2026 GulfReply AI · Built for MENA &amp; APAC High-Growth Businesses
+  </footer>
+
+  <script>
+    const SCENARIOS = {
+      realestate: {
+        name: 'Marina Prime Properties AI',
+        welcome: 'Welcome to Marina Prime Properties Dubai! Ask me in English or Arabic about available apartments, payment plans, or book a viewing.',
+        prompts: [
+          {
+            label: 'EN: 2BR in Dubai Marina price?',
+            user: 'Hi, do you have any 2BR apartments in Dubai Marina under 2.5M AED?',
+            ai: 'Yes! We currently have 3 ready-to-move 2BR units in Dubai Marina between 2.1M and 2.45M AED (full marina view, 60/40 payment plan available). Would you like me to send the floor plans and reserve a viewing for tomorrow at 4 PM?'
+          },
+          {
+            label: 'AR: استفسار عن شقة في دبي مارينا',
+            user: 'مرحباً، هل يوجد شقق غرفتين وصالة في دبي مارينا مع خطة دفع؟',
+            ai: 'أهلاً بك! نعم، تتوفر لدينا 3 شقق فاخرة غرفتين وصالة في دبي مارينا بأسعار تبدأ من 2.1 مليون درهم مع خطة دفع مرنة 60/40. هل تود استلام الكتيب وحجز موعد معاينة غداً الساعة 4 مساءً؟'
+          },
+          {
+            label: 'EN: Book a viewing tomorrow',
+            user: 'Yes, please book tomorrow at 4 PM. My name is Omar.',
+            ai: 'Confirmed, Omar! Your viewing is tentatively reserved for tomorrow at 4:00 PM with our senior advisor. I have just sent the location pin and brochures to your WhatsApp. Looking forward to hosting you!'
+          }
+        ]
+      },
+      clinic: {
+        name: 'Lumina Aesthetic & Dental Dubai AI',
+        welcome: 'Hello from Lumina Clinic Dubai! Ask about Hollywood Smile veneers, HydraFacial pricing, or instant appointment slots in English or Arabic.',
+        prompts: [
+          {
+            label: 'EN: Veneers pricing & slots?',
+            user: 'How much are E-max veneers and do you have slots this Friday?',
+            ai: 'Our German E-max veneers start at 1,450 AED per tooth, including a free 3D smile design consultation. Dr. Layla has two openings this Friday at 2:30 PM and 5:00 PM. Shall I reserve one for you?'
+          },
+          {
+            label: 'AR: أسعار الفينير وحجز موعد',
+            user: 'كم سعر ابتسامة هوليوود وهل يوجد موعد يوم الجمعة؟',
+            ai: 'تبدأ أسعار الفينير الألماني لدينا من 1,450 درهم للسن مع استشارة مجانية وتصميم ابتسامة ثلاثي الأبعاد. يتوفر موعدان يوم الجمعة الساعة 2:30 مساءً و 5:00 مساءً. هل أحجز لك أحد الموعدين؟'
+          }
+        ]
+      }
+    };
+
+    let currentIndustry = 'realestate';
+
+    function appendMsg(text, isUser) {
+      const box = document.getElementById('chat-box');
+      const wrap = document.createElement('div');
+      wrap.className = `msg-anim flex ${isUser ? 'justify-end' : 'justify-start'}`;
+      const bubble = document.createElement('div');
+      bubble.dir = /[\u0600-\u06FF]/.test(text) ? 'rtl' : 'ltr';
+      bubble.className = isUser
+        ? 'max-w-[82%] rounded-2xl rounded-tr-sm bg-[#005c4b] px-3.5 py-2.5 text-white shadow'
+        : 'max-w-[85%] rounded-2xl rounded-tl-sm bg-[#202c33] px-3.5 py-2.5 text-slate-100 shadow';
+      bubble.textContent = text;
+      wrap.appendChild(bubble);
+      box.appendChild(wrap);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function triggerPrompt(idx) {
+      const item = SCENARIOS[currentIndustry].prompts[idx];
+      appendMsg(item.user, true);
+      setTimeout(() => appendMsg(item.ai, false), 420);
+    }
+
+    function switchIndustry(key) {
+      currentIndustry = key;
+      const sc = SCENARIOS[key];
+      document.getElementById('wa-name').textContent = sc.name;
+      document.getElementById('tab-re').className = key === 'realestate'
+        ? 'flex-1 rounded-xl bg-emerald-500 py-2 text-xs font-bold text-slate-950 transition'
+        : 'flex-1 rounded-xl py-2 text-xs font-semibold text-slate-300 transition hover:text-white';
+      document.getElementById('tab-cl').className = key === 'clinic'
+        ? 'flex-1 rounded-xl bg-emerald-500 py-2 text-xs font-bold text-slate-950 transition'
+        : 'flex-1 rounded-xl py-2 text-xs font-semibold text-slate-300 transition hover:text-white';
+
+      const box = document.getElementById('chat-box');
+      box.innerHTML = '';
+      appendMsg(sc.welcome, false);
+
+      const btns = document.getElementById('quick-btns');
+      btns.innerHTML = '';
+      sc.prompts.forEach((p, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.onclick = () => triggerPrompt(idx);
+        b.className = 'rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-200 transition hover:bg-emerald-500/25';
+        b.textContent = p.label;
+        btns.appendChild(b);
+      });
+    }
+
+    switchIndustry('realestate');
+  </script>
+</body>
+</html>
