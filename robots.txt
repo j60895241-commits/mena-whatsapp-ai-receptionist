@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://j60895241-commits.github.io/mena-whatsapp-ai-receptionist/sitemap.xml
